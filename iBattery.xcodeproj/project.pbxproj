@@ -1,0 +1,798 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02B54031A1ED6DDA616B0D20 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13EB2423645EE5996847A2A4 /* SettingsView.swift */; };
+		091D671173A475FAF89E6257 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4EF84ABD00E93204385238EA /* Assets.xcassets */; };
+		0F604CB2A8442ECC2A8C5B63 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2917507B48E045F439A4DFC2 /* Localizable.xcstrings */; };
+		1841B192245B3CE268F165A2 /* HelperXPCProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED15AD90157B98D5D472638 /* HelperXPCProtocol.swift */; };
+		1BF0BF51F225BDA92606BB5D /* HelperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4380744402A559C80B909717 /* HelperService.swift */; };
+		213D578E25417C547265D1DB /* LaunchAtLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2FCD04210EF92808EC878F /* LaunchAtLoginService.swift */; };
+		233D4F796F97880B1223C456 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F85CBFCF81C78EB49C34C39B /* AboutView.swift */; };
+		25BAD6B2CE3BB049CB687F2D /* BatteryStatusSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B96E113CF212F4292D047D1 /* BatteryStatusSection.swift */; };
+		2A7FC5CC5190008B85415A0E /* IOKitBatteryStatusSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B3224DF5E96ADAAC69968FA /* IOKitBatteryStatusSource.swift */; };
+		37087EC8F6E887769B4719D1 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = B462E4C57922471926E103CF /* L10n.swift */; };
+		4597167AAB37C206C0E54548 /* iBatteryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFF335706F75F89B66E2100 /* iBatteryApp.swift */; };
+		4FF1A5D0BF256F31415FF582 /* ChargeControlSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D67952B3F45B39E70BF15A /* ChargeControlSection.swift */; };
+		506CFC749C62BDA0094E9EA5 /* AppViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D174F1382523841708B1B8 /* AppViewModelTests.swift */; };
+		55E731BB76EC1B817032C79A /* BoostManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C584FE9052DD025E44BA2558 /* BoostManager.swift */; };
+		66EAEFD01B1F472F1255F55E /* CompatibilityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BB222337849C9791C5FD3AE /* CompatibilityView.swift */; };
+		6FB99C38E00ED08D9E161455 /* AppleSMC.swift in Sources */ = {isa = PBXBuildFile; fileRef = F74F7843003E2AA9DD2E7A3E /* AppleSMC.swift */; };
+		7784E2259F76607315721797 /* MacBatteryController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842D66E9592F6AA69D31EAB2 /* MacBatteryController.swift */; };
+		77DCBCE133601C0B2BAF081E /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D318DB98D8C593111F41B2 /* AppViewModel.swift */; };
+		7AAE5C86A23AF47A79D90625 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7731C22B5C57F67AA39362C4 /* StatusBarController.swift */; };
+		821EFB26198A484FA503259C /* LocalizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29EDD902E70E03D953FC8930 /* LocalizationManager.swift */; };
+		8658FE0BF739FEFF369173B0 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F608B6E38734E6B9568F48 /* PopoverView.swift */; };
+		8C656D7119DB97A35B1C5978 /* ScheduleEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A6AB386D8FEA4009310A86C /* ScheduleEditorView.swift */; };
+		8E83B3B9CD5E336517D6AD7D /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60493CE8550BD77E6E104DA1 /* SettingsWindowController.swift */; };
+		92D1E5070A61E0BC0B163D5B /* HelperXPCProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED15AD90157B98D5D472638 /* HelperXPCProtocol.swift */; };
+		970F9B9E0642713343502D9B /* iBatteryCore in Frameworks */ = {isa = PBXBuildFile; productRef = C2C3311676C5F9F4FB1C783E /* iBatteryCore */; };
+		A5BC57FFEEB390233347E4FF /* HelperInstallationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBAB669A0E1C65AB0E77FD1 /* HelperInstallationService.swift */; };
+		AC56CF500ED0F0E6FBE1F0A6 /* ScheduleEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13BD9959E0AD1D739E8EA18C /* ScheduleEditorViewModel.swift */; };
+		B2221EA01B693F5062770174 /* BatteryMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6807C04902A388A2158FABE /* BatteryMonitor.swift */; };
+		B263CEE02995D875FA9CA792 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61144431A06E3D200D48CDBB /* NotificationManager.swift */; };
+		B641F81B180E00CA1C0F56BB /* XPCHelperChargeGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0CA76C904346EB37FB1E42 /* XPCHelperChargeGate.swift */; };
+		BD352245F19AD9A6878EC31C /* LocalizationRuntimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0CE4C61DA922E2CB632B457 /* LocalizationRuntimeTests.swift */; };
+		BDC07F149AAC938D34D9A5C0 /* WeeklyScheduleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33FD7296F1F3CAE868378FC8 /* WeeklyScheduleManager.swift */; };
+		C550C47FD5D90B7A892D8586 /* SystemPowerObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB192B77B9781C9C90B69FC /* SystemPowerObserver.swift */; };
+		C668EAD7DA9EB2739ED90677 /* DeviceDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E80D5032004BAEA69A7C0E0 /* DeviceDiagnostics.swift */; };
+		CCD1924BB54E2068440DAC9D /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5821781705178A5CC4E46341 /* main.swift */; };
+		D9721C153594F5445FCB4D53 /* iBatteryCore in Frameworks */ = {isa = PBXBuildFile; productRef = 96E3FA5CA04BD1B01A0CAAF1 /* iBatteryCore */; };
+		F930C56B38A2B928CFEA014C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29ECF51B2FD4B281E04F7E5E /* AppDelegate.swift */; };
+		FB75D3C35BCCE973669FE71A /* ScheduleSummarySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13D8387B9CACE2D951D6C6D8 /* ScheduleSummarySection.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		77EC7011384033CD9C083BAA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CD52757C5F7B8E1069050BEF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCD2C61EE1257DAD2DB03035;
+			remoteInfo = iBatteryHelper;
+		};
+		C622CBF97B232A0A4999B22E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CD52757C5F7B8E1069050BEF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EB72823253EAD4C0D4FA73AE;
+			remoteInfo = iBattery;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		07A4C30E7FD863A3A371C0E2 /* iBatteryKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = iBatteryKit; path = iBatteryKit; sourceTree = SOURCE_ROOT; };
+		13BD9959E0AD1D739E8EA18C /* ScheduleEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEditorViewModel.swift; sourceTree = "<group>"; };
+		13D8387B9CACE2D951D6C6D8 /* ScheduleSummarySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleSummarySection.swift; sourceTree = "<group>"; };
+		13EB2423645EE5996847A2A4 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		2211B12DD615DF36CC3F896F /* iBatteryHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = iBatteryHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		2917507B48E045F439A4DFC2 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		29ECF51B2FD4B281E04F7E5E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		29EDD902E70E03D953FC8930 /* LocalizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationManager.swift; sourceTree = "<group>"; };
+		2B96E113CF212F4292D047D1 /* BatteryStatusSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStatusSection.swift; sourceTree = "<group>"; };
+		31D174F1382523841708B1B8 /* AppViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModelTests.swift; sourceTree = "<group>"; };
+		33FD7296F1F3CAE868378FC8 /* WeeklyScheduleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyScheduleManager.swift; sourceTree = "<group>"; };
+		3A0CA76C904346EB37FB1E42 /* XPCHelperChargeGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPCHelperChargeGate.swift; sourceTree = "<group>"; };
+		3BB222337849C9791C5FD3AE /* CompatibilityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompatibilityView.swift; sourceTree = "<group>"; };
+		3E34A1976AB0C2E780C09D74 /* iBattery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iBattery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4380744402A559C80B909717 /* HelperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperService.swift; sourceTree = "<group>"; };
+		4B3224DF5E96ADAAC69968FA /* IOKitBatteryStatusSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOKitBatteryStatusSource.swift; sourceTree = "<group>"; };
+		4EF84ABD00E93204385238EA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5821781705178A5CC4E46341 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		60493CE8550BD77E6E104DA1 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
+		61144431A06E3D200D48CDBB /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		7731C22B5C57F67AA39362C4 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
+		7CBAB669A0E1C65AB0E77FD1 /* HelperInstallationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperInstallationService.swift; sourceTree = "<group>"; };
+		7FCB6F11BB305783C3F28BD5 /* iBatteryTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iBatteryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		842D66E9592F6AA69D31EAB2 /* MacBatteryController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacBatteryController.swift; sourceTree = "<group>"; };
+		84D318DB98D8C593111F41B2 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
+		8CFF335706F75F89B66E2100 /* iBatteryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iBatteryApp.swift; sourceTree = "<group>"; };
+		9A6AB386D8FEA4009310A86C /* ScheduleEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEditorView.swift; sourceTree = "<group>"; };
+		9E80D5032004BAEA69A7C0E0 /* DeviceDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDiagnostics.swift; sourceTree = "<group>"; };
+		B462E4C57922471926E103CF /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		B6807C04902A388A2158FABE /* BatteryMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryMonitor.swift; sourceTree = "<group>"; };
+		BA2FCD04210EF92808EC878F /* LaunchAtLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginService.swift; sourceTree = "<group>"; };
+		C1F608B6E38734E6B9568F48 /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
+		C584FE9052DD025E44BA2558 /* BoostManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoostManager.swift; sourceTree = "<group>"; };
+		CBB192B77B9781C9C90B69FC /* SystemPowerObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemPowerObserver.swift; sourceTree = "<group>"; };
+		DED15AD90157B98D5D472638 /* HelperXPCProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperXPCProtocol.swift; sourceTree = "<group>"; };
+		F0CE4C61DA922E2CB632B457 /* LocalizationRuntimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationRuntimeTests.swift; sourceTree = "<group>"; };
+		F3D67952B3F45B39E70BF15A /* ChargeControlSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChargeControlSection.swift; sourceTree = "<group>"; };
+		F74F7843003E2AA9DD2E7A3E /* AppleSMC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSMC.swift; sourceTree = "<group>"; };
+		F85CBFCF81C78EB49C34C39B /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		17EE23539F71F2BAB386BE23 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				970F9B9E0642713343502D9B /* iBatteryCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E95512AA8E1FBE849919DA05 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D9721C153594F5445FCB4D53 /* iBatteryCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0B6EFD39A2C19D1C444B355E /* iBattery */ = {
+			isa = PBXGroup;
+			children = (
+				FB45E83BDC2691497C2DF3EC /* App */,
+				DA32EA20C07F47FFA4212E42 /* Hardware */,
+				0D89889C7B1EA3BBFBBB00DC /* Localization */,
+				29FEF44A7EB1D005B439C961 /* Resources */,
+				28D1DE5FDBDFB878C2B8537E /* Services */,
+				F39FEF604ADB0C15F680B9D1 /* ViewModels */,
+				F534778F8129F31314342E54 /* Views */,
+			);
+			path = iBattery;
+			sourceTree = "<group>";
+		};
+		0D89889C7B1EA3BBFBBB00DC /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				B462E4C57922471926E103CF /* L10n.swift */,
+				2917507B48E045F439A4DFC2 /* Localizable.xcstrings */,
+				29EDD902E70E03D953FC8930 /* LocalizationManager.swift */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		28D1DE5FDBDFB878C2B8537E /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B6807C04902A388A2158FABE /* BatteryMonitor.swift */,
+				C584FE9052DD025E44BA2558 /* BoostManager.swift */,
+				9E80D5032004BAEA69A7C0E0 /* DeviceDiagnostics.swift */,
+				7CBAB669A0E1C65AB0E77FD1 /* HelperInstallationService.swift */,
+				BA2FCD04210EF92808EC878F /* LaunchAtLoginService.swift */,
+				61144431A06E3D200D48CDBB /* NotificationManager.swift */,
+				CBB192B77B9781C9C90B69FC /* SystemPowerObserver.swift */,
+				33FD7296F1F3CAE868378FC8 /* WeeklyScheduleManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		29FEF44A7EB1D005B439C961 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4EF84ABD00E93204385238EA /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		69DD9DD657BC5E14DBF05ABD /* iBatteryHelper */ = {
+			isa = PBXGroup;
+			children = (
+				F74F7843003E2AA9DD2E7A3E /* AppleSMC.swift */,
+				4380744402A559C80B909717 /* HelperService.swift */,
+				5821781705178A5CC4E46341 /* main.swift */,
+			);
+			path = iBatteryHelper;
+			sourceTree = "<group>";
+		};
+		70ADA220F1EC11830334B6D5 /* iBatteryTests */ = {
+			isa = PBXGroup;
+			children = (
+				31D174F1382523841708B1B8 /* AppViewModelTests.swift */,
+				F0CE4C61DA922E2CB632B457 /* LocalizationRuntimeTests.swift */,
+			);
+			path = iBatteryTests;
+			sourceTree = "<group>";
+		};
+		75748E5122BBF07EDAEFA455 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3E34A1976AB0C2E780C09D74 /* iBattery.app */,
+				2211B12DD615DF36CC3F896F /* iBatteryHelper */,
+				7FCB6F11BB305783C3F28BD5 /* iBatteryTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		85AC93A8EDB6216B2806079A = {
+			isa = PBXGroup;
+			children = (
+				0B6EFD39A2C19D1C444B355E /* iBattery */,
+				69DD9DD657BC5E14DBF05ABD /* iBatteryHelper */,
+				70ADA220F1EC11830334B6D5 /* iBatteryTests */,
+				C79345617E7FF87E4BF384F0 /* Packages */,
+				97BEC3C70A51B279D4DEF7B7 /* Shared */,
+				75748E5122BBF07EDAEFA455 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		97BEC3C70A51B279D4DEF7B7 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				DED15AD90157B98D5D472638 /* HelperXPCProtocol.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C79345617E7FF87E4BF384F0 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				07A4C30E7FD863A3A371C0E2 /* iBatteryKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		DA32EA20C07F47FFA4212E42 /* Hardware */ = {
+			isa = PBXGroup;
+			children = (
+				4B3224DF5E96ADAAC69968FA /* IOKitBatteryStatusSource.swift */,
+				842D66E9592F6AA69D31EAB2 /* MacBatteryController.swift */,
+				3A0CA76C904346EB37FB1E42 /* XPCHelperChargeGate.swift */,
+			);
+			path = Hardware;
+			sourceTree = "<group>";
+		};
+		F39FEF604ADB0C15F680B9D1 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				84D318DB98D8C593111F41B2 /* AppViewModel.swift */,
+				13BD9959E0AD1D739E8EA18C /* ScheduleEditorViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		F534778F8129F31314342E54 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F85CBFCF81C78EB49C34C39B /* AboutView.swift */,
+				2B96E113CF212F4292D047D1 /* BatteryStatusSection.swift */,
+				F3D67952B3F45B39E70BF15A /* ChargeControlSection.swift */,
+				3BB222337849C9791C5FD3AE /* CompatibilityView.swift */,
+				C1F608B6E38734E6B9568F48 /* PopoverView.swift */,
+				9A6AB386D8FEA4009310A86C /* ScheduleEditorView.swift */,
+				13D8387B9CACE2D951D6C6D8 /* ScheduleSummarySection.swift */,
+				13EB2423645EE5996847A2A4 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		FB45E83BDC2691497C2DF3EC /* App */ = {
+			isa = PBXGroup;
+			children = (
+				29ECF51B2FD4B281E04F7E5E /* AppDelegate.swift */,
+				8CFF335706F75F89B66E2100 /* iBatteryApp.swift */,
+				60493CE8550BD77E6E104DA1 /* SettingsWindowController.swift */,
+				7731C22B5C57F67AA39362C4 /* StatusBarController.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CCD2C61EE1257DAD2DB03035 /* iBatteryHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91D9269CC83041AABFDF555C /* Build configuration list for PBXNativeTarget "iBatteryHelper" */;
+			buildPhases = (
+				9AAF4377A11F42970CFF01C3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iBatteryHelper;
+			packageProductDependencies = (
+			);
+			productName = iBatteryHelper;
+			productReference = 2211B12DD615DF36CC3F896F /* iBatteryHelper */;
+			productType = "com.apple.product-type.tool";
+		};
+		E6BA1B3AE799C937B7F7D657 /* iBatteryTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8AE41DF7F9F51E7B8ADDCE3 /* Build configuration list for PBXNativeTarget "iBatteryTests" */;
+			buildPhases = (
+				D2809B213EF475B432831BDF /* Sources */,
+				E95512AA8E1FBE849919DA05 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				881951F5EAA06E104F3A44A6 /* PBXTargetDependency */,
+			);
+			name = iBatteryTests;
+			packageProductDependencies = (
+				96E3FA5CA04BD1B01A0CAAF1 /* iBatteryCore */,
+			);
+			productName = iBatteryTests;
+			productReference = 7FCB6F11BB305783C3F28BD5 /* iBatteryTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		EB72823253EAD4C0D4FA73AE /* iBattery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D468EFBD05874C8C992E1F03 /* Build configuration list for PBXNativeTarget "iBattery" */;
+			buildPhases = (
+				88DDC124F1DB48829727197D /* Sources */,
+				029337793A3C7A9B91DE6B33 /* Resources */,
+				17EE23539F71F2BAB386BE23 /* Frameworks */,
+				103AA00518061F9D4994DB5B /* Embed Privileged Helper & LaunchDaemon Plist */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0298E70FAA133497FB3FAD10 /* PBXTargetDependency */,
+			);
+			name = iBattery;
+			packageProductDependencies = (
+				C2C3311676C5F9F4FB1C783E /* iBatteryCore */,
+			);
+			productName = iBattery;
+			productReference = 3E34A1976AB0C2E780C09D74 /* iBattery.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CD52757C5F7B8E1069050BEF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					CCD2C61EE1257DAD2DB03035 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					E6BA1B3AE799C937B7F7D657 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					EB72823253EAD4C0D4FA73AE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 719ECE66E8DEC44116545C71 /* Build configuration list for PBXProject "iBattery" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				ja,
+				ko,
+			);
+			mainGroup = 85AC93A8EDB6216B2806079A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B5778B3419CF6FE99731662E /* XCLocalSwiftPackageReference "iBatteryKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 75748E5122BBF07EDAEFA455 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EB72823253EAD4C0D4FA73AE /* iBattery */,
+				CCD2C61EE1257DAD2DB03035 /* iBatteryHelper */,
+				E6BA1B3AE799C937B7F7D657 /* iBatteryTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		029337793A3C7A9B91DE6B33 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				091D671173A475FAF89E6257 /* Assets.xcassets in Resources */,
+				0F604CB2A8442ECC2A8C5B63 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		103AA00518061F9D4994DB5B /* Embed Privileged Helper & LaunchDaemon Plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed Privileged Helper & LaunchDaemon Plist";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\nHELPER_BIN=\"${BUILT_PRODUCTS_DIR}/io.github.makepado.iBattery.helper\"\nHELPER_TOOLS_DIR=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/HelperTools\"\nLAUNCH_DAEMONS_DIR=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/LaunchDaemons\"\n\nmkdir -p \"${HELPER_TOOLS_DIR}\" \"${LAUNCH_DAEMONS_DIR}\"\ncp -f \"${HELPER_BIN}\" \"${HELPER_TOOLS_DIR}/io.github.makepado.iBattery.helper\"\nchmod 755 \"${HELPER_TOOLS_DIR}/io.github.makepado.iBattery.helper\"\ncp -f \"${SRCROOT}/iBatteryHelper/io.github.makepado.iBattery.helper.plist\" \"${LAUNCH_DAEMONS_DIR}/io.github.makepado.iBattery.helper.plist\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		88DDC124F1DB48829727197D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				233D4F796F97880B1223C456 /* AboutView.swift in Sources */,
+				F930C56B38A2B928CFEA014C /* AppDelegate.swift in Sources */,
+				77DCBCE133601C0B2BAF081E /* AppViewModel.swift in Sources */,
+				B2221EA01B693F5062770174 /* BatteryMonitor.swift in Sources */,
+				25BAD6B2CE3BB049CB687F2D /* BatteryStatusSection.swift in Sources */,
+				55E731BB76EC1B817032C79A /* BoostManager.swift in Sources */,
+				4FF1A5D0BF256F31415FF582 /* ChargeControlSection.swift in Sources */,
+				66EAEFD01B1F472F1255F55E /* CompatibilityView.swift in Sources */,
+				C668EAD7DA9EB2739ED90677 /* DeviceDiagnostics.swift in Sources */,
+				A5BC57FFEEB390233347E4FF /* HelperInstallationService.swift in Sources */,
+				92D1E5070A61E0BC0B163D5B /* HelperXPCProtocol.swift in Sources */,
+				2A7FC5CC5190008B85415A0E /* IOKitBatteryStatusSource.swift in Sources */,
+				37087EC8F6E887769B4719D1 /* L10n.swift in Sources */,
+				213D578E25417C547265D1DB /* LaunchAtLoginService.swift in Sources */,
+				821EFB26198A484FA503259C /* LocalizationManager.swift in Sources */,
+				7784E2259F76607315721797 /* MacBatteryController.swift in Sources */,
+				B263CEE02995D875FA9CA792 /* NotificationManager.swift in Sources */,
+				8658FE0BF739FEFF369173B0 /* PopoverView.swift in Sources */,
+				8C656D7119DB97A35B1C5978 /* ScheduleEditorView.swift in Sources */,
+				AC56CF500ED0F0E6FBE1F0A6 /* ScheduleEditorViewModel.swift in Sources */,
+				FB75D3C35BCCE973669FE71A /* ScheduleSummarySection.swift in Sources */,
+				02B54031A1ED6DDA616B0D20 /* SettingsView.swift in Sources */,
+				8E83B3B9CD5E336517D6AD7D /* SettingsWindowController.swift in Sources */,
+				7AAE5C86A23AF47A79D90625 /* StatusBarController.swift in Sources */,
+				C550C47FD5D90B7A892D8586 /* SystemPowerObserver.swift in Sources */,
+				BDC07F149AAC938D34D9A5C0 /* WeeklyScheduleManager.swift in Sources */,
+				B641F81B180E00CA1C0F56BB /* XPCHelperChargeGate.swift in Sources */,
+				4597167AAB37C206C0E54548 /* iBatteryApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9AAF4377A11F42970CFF01C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FB99C38E00ED08D9E161455 /* AppleSMC.swift in Sources */,
+				1BF0BF51F225BDA92606BB5D /* HelperService.swift in Sources */,
+				1841B192245B3CE268F165A2 /* HelperXPCProtocol.swift in Sources */,
+				CCD1924BB54E2068440DAC9D /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2809B213EF475B432831BDF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				506CFC749C62BDA0094E9EA5 /* AppViewModelTests.swift in Sources */,
+				BD352245F19AD9A6878EC31C /* LocalizationRuntimeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0298E70FAA133497FB3FAD10 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCD2C61EE1257DAD2DB03035 /* iBatteryHelper */;
+			targetProxy = 77EC7011384033CD9C083BAA /* PBXContainerItemProxy */;
+		};
+		881951F5EAA06E104F3A44A6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EB72823253EAD4C0D4FA73AE /* iBattery */;
+			targetProxy = C622CBF97B232A0A4999B22E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2ADCB3643D97BBE4B606CC44 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		4CDC9BB9A58EBB49D0DBAE37 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = iBatteryHelper/iBatteryHelper.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				INFOPLIST_FILE = iBatteryHelper/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.makepado.iBattery.helper;
+				PRODUCT_NAME = io.github.makepado.iBattery.helper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		6931A3781AA13F42B4E829F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		86EECC220233FF3B35A7FA38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.makepado.iBattery.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iBattery.app/Contents/MacOS/iBattery";
+			};
+			name = Release;
+		};
+		C48A3AFC14732CFE94378914 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iBattery/Resources/iBattery.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = iBattery/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.makepado.iBattery;
+				PRODUCT_NAME = iBattery;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		D55B9D882A802D841CC1372F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.makepado.iBattery.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iBattery.app/Contents/MacOS/iBattery";
+			};
+			name = Debug;
+		};
+		E37BCFA12667B60F615DBF75 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = iBatteryHelper/iBatteryHelper.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				INFOPLIST_FILE = iBatteryHelper/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.makepado.iBattery.helper;
+				PRODUCT_NAME = io.github.makepado.iBattery.helper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		E921B68B7CEF7BF20727B7DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iBattery/Resources/iBattery.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = iBattery/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.makepado.iBattery;
+				PRODUCT_NAME = iBattery;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		719ECE66E8DEC44116545C71 /* Build configuration list for PBXProject "iBattery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6931A3781AA13F42B4E829F4 /* Debug */,
+				2ADCB3643D97BBE4B606CC44 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		91D9269CC83041AABFDF555C /* Build configuration list for PBXNativeTarget "iBatteryHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E37BCFA12667B60F615DBF75 /* Debug */,
+				4CDC9BB9A58EBB49D0DBAE37 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D468EFBD05874C8C992E1F03 /* Build configuration list for PBXNativeTarget "iBattery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E921B68B7CEF7BF20727B7DE /* Debug */,
+				C48A3AFC14732CFE94378914 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E8AE41DF7F9F51E7B8ADDCE3 /* Build configuration list for PBXNativeTarget "iBatteryTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D55B9D882A802D841CC1372F /* Debug */,
+				86EECC220233FF3B35A7FA38 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B5778B3419CF6FE99731662E /* XCLocalSwiftPackageReference "iBatteryKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = iBatteryKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		96E3FA5CA04BD1B01A0CAAF1 /* iBatteryCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = iBatteryCore;
+		};
+		C2C3311676C5F9F4FB1C783E /* iBatteryCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = iBatteryCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CD52757C5F7B8E1069050BEF /* Project object */;
+}

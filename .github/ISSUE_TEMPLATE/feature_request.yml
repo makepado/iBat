@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an improvement aligned with iBattery's minimal three-feature focus.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: Explain what you are trying to accomplish.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how this fits iBattery's lightweight native design.
+    validations:
+      required: true

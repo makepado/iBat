@@ -1,0 +1,63 @@
+name: Hardware Compatibility Report
+description: Report Mac model and macOS firmware compatibility (never include serial numbers or UUIDs).
+title: "[Compatibility]: "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing hardware compatibility results!
+        **Privacy reminder:** Do **not** include your serial number, hardware UUID, or provisioning UUID. Only share the model identifier, chip, macOS version, firmware version, and backend shown in **iBattery Settings → Compatibility**.
+  - type: input
+    id: model_identifier
+    attributes:
+      label: Mac Model Identifier
+      description: Run `sysctl -n hw.model` or check Settings → Compatibility (e.g. `Mac15,6`, `MacBookPro18,3`).
+      placeholder: Mac15,6
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip
+      placeholder: e.g. Apple M3 Pro, Apple M1 Max
+    validations:
+      required: true
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS Version
+      description: Output of `sw_vers -productVersion`
+      placeholder: e.g. 15.4 or 26.4
+    validations:
+      required: true
+  - type: input
+    id: firmware_version
+    attributes:
+      label: System Firmware Version
+      description: Run `system_profiler SPHardwareDataType | grep "System Firmware"`
+      placeholder: e.g. 11881.101.1
+    validations:
+      required: true
+  - type: input
+    id: backend
+    attributes:
+      label: Control Mode & Backend Shown by iBattery
+      description: Visible in Settings → Compatibility (e.g. `smc.chte`, `smc.ch0b_ch0c`, `readOnly (controlRejected)`).
+      placeholder: smc.chte
+    validations:
+      required: true
+  - type: textarea
+    id: observed_behavior
+    attributes:
+      label: Observed Charging Behavior
+      description: Did custom limits (e.g. 60%, 80%), Boost to 100%, and sleep/wake recovery work as expected?
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy Check
+      options:
+        - label: I confirmed this report contains no serial numbers, hardware UUIDs, or private identifiers.
+          required: true

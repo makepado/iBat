@@ -1,0 +1,46 @@
+name: Bug Report
+description: Report a bug in iBattery's charging logic, scheduling, UI, or localization.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Describe what happened and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Set default charge limit to 60%
+        2. Activate Boost to 100%
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS Version
+      placeholder: e.g. macOS 15.4
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: iBattery Version / Build
+      placeholder: e.g. 0.1.0 (1) or commit hash
+    validations:
+      required: true
+  - type: dropdown
+    id: build_type
+    attributes:
+      label: Signing / Mode
+      options:
+        - Signed Release / Developer ID
+        - Unsigned Local Build (Read-Only)
+        - Simulation Mode
+    validations:
+      required: true

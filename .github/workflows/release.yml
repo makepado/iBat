@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build Release DMG
+    runs-on: macos-15
+    env:
+      MACOS_SIGNING_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_SIGNING_CERTIFICATE_P12_BASE64 }}
+      MACOS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_SIGNING_CERTIFICATE_PASSWORD }}
+      DEVELOPMENT_TEAM: ${{ secrets.APPLE_DEVELOPMENT_TEAM }}
+      DEVELOPER_ID_APPLICATION: ${{ secrets.APPLE_DEVELOPER_ID_APPLICATION }}
+      APPLE_NOTARY_APPLE_ID: ${{ secrets.APPLE_NOTARY_APPLE_ID }}
+      APPLE_NOTARY_PASSWORD: ${{ secrets.APPLE_NOTARY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run core tests & localization verification
+        run: |
+          swift test --package-path iBatteryKit
+          python3 scripts/verify-localizations.py
+
+      - name: Import signing certificate if configured
+        id: signing
+        run: |
+          if [[ -n "${MACOS_SIGNING_CERTIFICATE_P12_BASE64:-}" && -n "${DEVELOPER_ID_APPLICATION:-}" && -n "${DEVELOPMENT_TEAM:-}" ]]; then
+            KEYCHAIN_PATH="${RUNNER_TEMP}/build.keychain-db"
+            KEYCHAIN_PASS="$(openssl rand -hex 16)"
+            security create-keychain -p "${KEYCHAIN_PASS}" "${KEYCHAIN_PATH}"
+            security set-keychain-settings -lut 21600 "${KEYCHAIN_PATH}"
+            security unlock-keychain -p "${KEYCHAIN_PASS}" "${KEYCHAIN_PATH}"
+
+            echo "${MACOS_SIGNING_CERTIFICATE_P12_BASE64}" | base64 --decode > "${RUNNER_TEMP}/cert.p12"
+            security import "${RUNNER_TEMP}/cert.p12" -k "${KEYCHAIN_PATH}" -P "${MACOS_SIGNING_CERTIFICATE_PASSWORD}" -T /usr/bin/codesign
+            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "${KEYCHAIN_PASS}" "${KEYCHAIN_PATH}"
+            security list-keychains -d user -s "${KEYCHAIN_PATH}" login.keychain-db
+            rm -f "${RUNNER_TEMP}/cert.p12"
+            echo "signed=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "signed=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Build and package DMG
+        run: |
+          ARCHS=arm64 bash scripts/build-app.sh
+          bash scripts/package-dmg.sh
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/*.dmg
+            build/*.dmg.sha256
+          body: |
+            ${{ steps.signing.outputs.signed == 'true' && 'Signed with Developer ID (check asset checksum below; notarized if Apple notary credentials were enabled during release).' || '⚠️ Unsigned development release build (Apple Developer signing credentials were not configured in repository secrets). Hardware control via the privileged helper requires a Team-signed build; unsigned builds run in read-only / simulation preview mode.' }}

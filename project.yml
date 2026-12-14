@@ -1,0 +1,116 @@
+name: iBattery
+
+options:
+  bundleIdPrefix: io.github.makepado
+  deploymentTarget:
+    macOS: "14.0"
+  groupSortPosition: top
+  generateEmptyDirectories: true
+  developmentLanguage: en
+
+packages:
+  iBatteryKit:
+    path: iBatteryKit
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    SWIFT_STRICT_CONCURRENCY: targeted
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  iBattery:
+    type: application
+    platform: macOS
+    sources:
+      - path: iBattery
+        excludes:
+          - Resources/Info.plist
+          - Resources/iBattery.entitlements
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: iBattery/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: iBattery/Resources/iBattery.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.makepado.iBattery
+        PRODUCT_NAME: iBattery
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    entitlements:
+      path: iBattery/Resources/iBattery.entitlements
+    dependencies:
+      - package: iBatteryKit
+        product: iBatteryCore
+      - target: iBatteryHelper
+        embed: false
+    postBuildScripts:
+      - name: "Embed Privileged Helper & LaunchDaemon Plist"
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          HELPER_BIN="${BUILT_PRODUCTS_DIR}/io.github.makepado.iBattery.helper"
+          HELPER_TOOLS_DIR="${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/HelperTools"
+          LAUNCH_DAEMONS_DIR="${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/LaunchDaemons"
+
+          mkdir -p "${HELPER_TOOLS_DIR}" "${LAUNCH_DAEMONS_DIR}"
+          cp -f "${HELPER_BIN}" "${HELPER_TOOLS_DIR}/io.github.makepado.iBattery.helper"
+          chmod 755 "${HELPER_TOOLS_DIR}/io.github.makepado.iBattery.helper"
+          cp -f "${SRCROOT}/iBatteryHelper/io.github.makepado.iBattery.helper.plist" "${LAUNCH_DAEMONS_DIR}/io.github.makepado.iBattery.helper.plist"
+
+  iBatteryHelper:
+    type: tool
+    platform: macOS
+    sources:
+      - path: iBatteryHelper
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: iBatteryHelper/Info.plist
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        CODE_SIGN_ENTITLEMENTS: iBatteryHelper/iBatteryHelper.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.makepado.iBattery.helper
+        PRODUCT_NAME: io.github.makepado.iBattery.helper
+        SKIP_INSTALL: YES
+    entitlements:
+      path: iBatteryHelper/iBatteryHelper.entitlements
+
+  iBatteryTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: iBatteryTests
+    dependencies:
+      - target: iBattery
+      - package: iBatteryKit
+        product: iBatteryCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.makepado.iBattery.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/iBattery.app/Contents/MacOS/iBattery"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  iBattery:
+    build:
+      targets:
+        iBattery: all
+        iBatteryHelper: all
+        iBatteryTests:
+          - test
+    test:
+      config: Debug
+      targets:
+        - iBatteryTests
