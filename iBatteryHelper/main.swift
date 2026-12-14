@@ -4,7 +4,7 @@
 import Dispatch
 import Foundation
 
-private func runHelperDaemon() -> Never {
+private func runHelperDaemon() {
     let service = HelperService()
     let listener = NSXPCListener(machServiceName: HelperConstants.machServiceName)
     listener.delegate = service
