@@ -33,7 +33,7 @@ public struct UserSettings: Codable, Equatable, Sendable {
                 boostActiveSince: Date? = nil,
                 language: AppLanguage = .system,
                 launchAtLogin: Bool = false,
-                hardwareControlEnabled: Bool = false) {
+                hardwareControlEnabled: Bool = true) {
         self.schemaVersion = Self.currentSchemaVersion
         self.defaultLimit = defaultLimit
         self.rules = rules
@@ -59,7 +59,7 @@ public struct UserSettings: Codable, Equatable, Sendable {
         boostActiveSince = try? c.decodeIfPresent(Date.self, forKey: .boostActiveSince)
         language = (try? c.decodeIfPresent(AppLanguage.self, forKey: .language)) ?? .system
         launchAtLogin = (try? c.decodeIfPresent(Bool.self, forKey: .launchAtLogin)) ?? false
-        hardwareControlEnabled = (try? c.decodeIfPresent(Bool.self, forKey: .hardwareControlEnabled)) ?? false
+        hardwareControlEnabled = (try? c.decodeIfPresent(Bool.self, forKey: .hardwareControlEnabled)) ?? true
     }
 }
 

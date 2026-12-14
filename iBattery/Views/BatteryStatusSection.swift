@@ -72,15 +72,29 @@ struct BatteryStatusSection: View {
             }
 
             if case let .readOnly(reason) = state.hardware {
-                HStack(alignment: .top, spacing: 6) {
-                    Image(systemName: "info.circle.fill")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 1)
-                    Text(L10n.unsupportedMessage(reason, l))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .top, spacing: 6) {
+                        Image(systemName: "info.circle.fill")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .padding(.top, 1)
+                        Text(L10n.unsupportedMessage(reason, l))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    if reason == .helperUnavailable {
+                        Button(L10n.helperEnable(l)) {
+                            Task { await viewModel.installHelper() }
+                        }
+                        .controlSize(.small)
+                    } else if reason == .helperRequiresApproval {
+                        Button(L10n.helperOpenLoginItems(l)) {
+                            viewModel.openLoginItemsSettings()
+                        }
+                        .controlSize(.small)
+                    }
                 }
                 .padding(8)
                 .frame(maxWidth: .infinity, alignment: .leading)

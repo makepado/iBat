@@ -66,7 +66,7 @@ final class SettingsStoreTests: XCTestCase {
         let s = SettingsStore(storage: InMemoryStorage()).load()
         XCTAssertEqual(s.defaultLimit, 80)
         XCTAssertEqual(s.language, .system)
-        XCTAssertFalse(s.hardwareControlEnabled)
+        XCTAssertTrue(s.hardwareControlEnabled)
         XCTAssertTrue(s.rules.isEmpty)
     }
 

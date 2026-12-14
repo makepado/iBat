@@ -83,6 +83,12 @@ public final class AppViewModel {
     }
 
     public func start() async {
+        if !isSimulationMode,
+           diagnostics.signingTeamID != nil,
+           state.settings.hardwareControlEnabled,
+           helperService.status == .notRegistered {
+            try? helperService.install()
+        }
         helperStatus = helperService.status
         powerObserver.start(coordinator: coordinator)
         await coordinator.start()
