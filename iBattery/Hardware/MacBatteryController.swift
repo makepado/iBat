@@ -97,7 +97,7 @@ public final class MacBatteryController: BatteryHardwareController {
         await gate.restoreDefaults()
     }
 
-    public static func readOwnTeamIdentifier() -> String? {
+    public nonisolated static func readOwnTeamIdentifier() -> String? {
         var code: SecCode?
         guard SecCodeCopySelf([], &code) == errSecSuccess, let selfCode = code else {
             return nil

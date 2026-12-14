@@ -19,6 +19,7 @@ public final class IOKitBatteryStatusSource: BatteryStatusSource {
             self.handler = handler
         }
 
+        @MainActor
         func fire() {
             guard let status = try? source.currentStatus() else { return }
             handler(status)
