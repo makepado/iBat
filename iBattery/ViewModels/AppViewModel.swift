@@ -38,13 +38,14 @@ public final class AppViewModel {
     public init(
         store: SettingsStore = SettingsStore(storage: UserDefaultsStorage()),
         clock: DateProviding = SystemClock(),
-        scheduler: TimerScheduling = WallClockTimerScheduler(),
+        scheduler: TimerScheduling? = nil,
         simulationMode: Bool = false,
         hardwareFactory: ((_ simulation: Bool, _ isControlEnabled: @escaping () -> Bool) -> BatteryHardwareController)? = nil
     ) {
+        let resolvedScheduler = scheduler ?? WallClockTimerScheduler()
         self.store = store
         self.clock = clock
-        self.scheduler = scheduler
+        self.scheduler = resolvedScheduler
         self.isSimulationMode = simulationMode
 
         let initialSettings = store.load()
@@ -71,7 +72,7 @@ public final class AppViewModel {
         let hw = resolvedFactory(simulationMode) {
             store.load().hardwareControlEnabled
         }
-        let coord = ChargingCoordinator(hardware: hw, store: store, clock: clock, scheduler: scheduler)
+        let coord = ChargingCoordinator(hardware: hw, store: store, clock: clock, scheduler: resolvedScheduler)
         self.coordinator = coord
         self.state = coord.state
         self.batteryMonitor = BatteryMonitor(coordinator: coord)

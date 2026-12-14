@@ -18,13 +18,15 @@ public final class MacBatteryController: BatteryHardwareController {
     private let gateController: GateEnforcingBatteryController
     private let isControlEnabled: () -> Bool
 
-    public init(source: BatteryStatusSource = IOKitBatteryStatusSource(),
-                gate: XPCHelperChargeGate = XPCHelperChargeGate(),
+    public init(source: BatteryStatusSource? = nil,
+                gate: XPCHelperChargeGate? = nil,
                 clock: DateProviding = SystemClock(),
                 isControlEnabled: @escaping () -> Bool) {
-        self.source = source
-        self.gate = gate
-        self.gateController = GateEnforcingBatteryController(gate: gate, source: source, clock: clock)
+        let resolvedSource = source ?? IOKitBatteryStatusSource()
+        let resolvedGate = gate ?? XPCHelperChargeGate()
+        self.source = resolvedSource
+        self.gate = resolvedGate
+        self.gateController = GateEnforcingBatteryController(gate: resolvedGate, source: resolvedSource, clock: clock)
         self.isControlEnabled = isControlEnabled
     }
 
