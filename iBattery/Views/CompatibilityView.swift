@@ -51,6 +51,9 @@ struct CompatibilityView: View {
             }
         }
         .formStyle(.grouped)
+        .task {
+            await viewModel.retryHardware()
+        }
     }
 
     private func labeledRow(_ label: String, _ value: String) -> some View {

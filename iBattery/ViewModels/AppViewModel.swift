@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // This file is part of iBattery.
 
+import AppKit
 import Foundation
 import Observation
 import ServiceManagement
@@ -29,6 +30,7 @@ public final class AppViewModel {
     private let hardwareFactory: (_ simulation: Bool, _ isControlEnabled: @escaping () -> Bool) -> BatteryHardwareController
 
     private var coordinator: ChargingCoordinator
+    private var activeObserverToken: NSObjectProtocol?
     public private(set) var batteryMonitor: BatteryMonitor
     public private(set) var boostManager: BoostManager
     public private(set) var scheduleManager: WeeklyScheduleManager
@@ -91,11 +93,13 @@ public final class AppViewModel {
         }
         helperStatus = helperService.status
         powerObserver.start(coordinator: coordinator)
+        startObservingAppActivation()
         await coordinator.start()
         onMenuBarNeedsRefresh?()
     }
 
     public func shutdown() async {
+        stopObservingAppActivation()
         powerObserver.stop()
         await coordinator.shutdown()
     }
@@ -202,6 +206,30 @@ public final class AppViewModel {
         powerObserver.start(coordinator: next)
         await next.start()
         onMenuBarNeedsRefresh?()
+    }
+
+    private func startObservingAppActivation() {
+        stopObservingAppActivation()
+        activeObserverToken = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let latestStatus = self.helperService.status
+                if latestStatus != self.helperStatus || !self.state.capabilities.mode.canControl {
+                    await self.retryHardware()
+                }
+            }
+        }
+    }
+
+    private func stopObservingAppActivation() {
+        if let token = activeObserverToken {
+            NotificationCenter.default.removeObserver(token)
+            activeObserverToken = nil
+        }
     }
 
     // MARK: - Binding
