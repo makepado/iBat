@@ -20,10 +20,6 @@ public enum L10n {
         m.text("app.quit", defaultValue: "Quit iBattery")
     }
 
-    public static func simulatedBadge(_ m: LocalizationManager) -> String {
-        m.text("badge.simulated", defaultValue: "Simulated")
-    }
-
     public static func readOnlyBadge(_ m: LocalizationManager) -> String {
         m.text("badge.read_only", defaultValue: "Read-Only")
     }
@@ -264,22 +260,6 @@ public enum L10n {
 
     public static func launchAtLogin(_ m: LocalizationManager) -> String {
         m.text("settings.general.launch_at_login", defaultValue: "Launch iBattery at Login")
-    }
-
-    public static func hardwareControlToggle(_ m: LocalizationManager) -> String {
-        m.text("settings.general.hardware_control_toggle", defaultValue: "Enable Hardware Charge Control")
-    }
-
-    public static func hardwareControlDescription(_ m: LocalizationManager) -> String {
-        m.text("settings.general.hardware_control_description", defaultValue: "Allow iBattery's privileged helper to enforce charge limits on supported Apple Silicon hardware.")
-    }
-
-    public static func simulationToggle(_ m: LocalizationManager) -> String {
-        m.text("settings.general.simulation_toggle", defaultValue: "Use Simulation Mode (No Hardware Writes)")
-    }
-
-    public static func simulationDescription(_ m: LocalizationManager) -> String {
-        m.text("settings.general.simulation_description", defaultValue: "Preview policies, Boost, and schedules without touching real hardware. Clearly marked as Simulated.")
     }
 
     // MARK: - Helper & Language

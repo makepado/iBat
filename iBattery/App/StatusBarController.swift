@@ -17,6 +17,8 @@ public final class StatusBarController: NSObject, NSPopoverDelegate {
 
     private let statusItem: NSStatusItem
     private let popover: NSPopover
+    private var globalClickMonitor: Any?
+    private var localClickMonitor: Any?
 
     public init(
         viewModel: AppViewModel,
@@ -39,7 +41,7 @@ public final class StatusBarController: NSObject, NSPopoverDelegate {
             button.target = self
             button.action = #selector(togglePopover(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-            button.imagePosition = .imageLeading
+            button.imagePosition = .imageOnly
         }
 
         refreshStatusItem()
@@ -50,31 +52,31 @@ public final class StatusBarController: NSObject, NSPopoverDelegate {
         let state = viewModel.state
         let l = viewModel.localization
 
-        let symbolName: String
         let accessibilityText: String
-        let titleText: String
+        let percentage: Int?
+        let tintColor: NSColor?
 
         if let battery = state.battery {
-            symbolName = symbol(for: battery, boostActive: state.boost.isActive)
+            percentage = battery.percentage
             accessibilityText = L10n.accessibilityMenuBarStatus(battery.percentage, l)
-            titleText = " " + L10n.percentage(battery.percentage, l)
+            if battery.isPluggedIn && state.boost.isActive {
+                tintColor = .systemOrange
+            } else if battery.isCharging {
+                tintColor = .systemGreen
+            } else {
+                tintColor = nil
+            }
         } else {
-            symbolName = "battery.0"
+            percentage = nil
             accessibilityText = L10n.accessibilityMenuBarUnknown(l)
-            titleText = ""
+            tintColor = nil
         }
 
-        let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: accessibilityText)
-        image?.isTemplate = true
-        button.image = image
+        button.image = makeRingImage(percentage: percentage)
+        button.contentTintColor = tintColor
+        button.title = ""
         button.toolTip = accessibilityText
         button.setAccessibilityLabel(accessibilityText)
-
-        let font = NSFont.monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
-        button.attributedTitle = NSAttributedString(
-            string: titleText,
-            attributes: [.font: font]
-        )
     }
 
     @objc private func togglePopover(_ sender: AnyObject?) {
@@ -103,23 +105,118 @@ public final class StatusBarController: NSObject, NSPopoverDelegate {
         popover.contentViewController = hosting
         NSApp.activate(ignoringOtherApps: true)
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        popover.contentViewController?.view.window?.makeKey()
+        installClickMonitors()
     }
 
     public func popoverDidClose(_ notification: Notification) {
+        removeClickMonitors()
         // Release SwiftUI hosting tree while closed to keep idle memory/CPU near zero.
         popover.contentViewController = nil
     }
 
-    private func symbol(for battery: BatteryStatus, boostActive: Bool) -> String {
-        if battery.isCharging || (battery.isPluggedIn && boostActive) {
-            return "battery.100.bolt"
+    private func installClickMonitors() {
+        removeClickMonitors()
+        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.leftMouseDown, .rightMouseDown]
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, self.popover.isShown else { return }
+                self.popover.performClose(nil)
+            }
         }
-        switch battery.percentage {
-        case 88...100: return "battery.100"
-        case 63..<88: return "battery.75"
-        case 38..<63: return "battery.50"
-        case 13..<38: return "battery.25"
-        default: return "battery.0"
+        localClickMonitor = NSEvent.addLocalMonitorForEvents(
+            matching: [.leftMouseDown, .rightMouseDown]
+        ) { [weak self] event in
+            guard let self, self.popover.isShown else { return event }
+            let popoverWindow = self.popover.contentViewController?.view.window
+            let statusWindow = self.statusItem.button?.window
+            if event.window !== popoverWindow && event.window !== statusWindow {
+                self.popover.performClose(nil)
+            }
+            return event
         }
+    }
+
+    private func removeClickMonitors() {
+        if let globalClickMonitor {
+            NSEvent.removeMonitor(globalClickMonitor)
+            self.globalClickMonitor = nil
+        }
+        if let localClickMonitor {
+            NSEvent.removeMonitor(localClickMonitor)
+            self.localClickMonitor = nil
+        }
+    }
+
+    private func makeRingImage(percentage: Int?) -> NSImage {
+        let size = NSSize(width: 18, height: 18)
+        let clamped = percentage.map { max(0, min(100, $0)) }
+        let label = clamped.map(String.init) ?? "?"
+        let font = ringFont(for: label)
+
+        let image = NSImage(size: size, flipped: false) { rect in
+            let center = NSPoint(x: rect.midX, y: rect.midY)
+            let lineWidth: CGFloat = 1.5
+            let radius: CGFloat = 7.5
+
+            let trackPath = NSBezierPath()
+            trackPath.appendArc(withCenter: center, radius: radius, startAngle: 0, endAngle: 360)
+            trackPath.lineWidth = lineWidth
+            NSColor.black.withAlphaComponent(0.24).setStroke()
+            trackPath.stroke()
+
+            if let clamped, clamped > 0 {
+                let sweep = 360.0 * CGFloat(clamped) / 100.0
+                let progressPath = NSBezierPath()
+                progressPath.appendArc(
+                    withCenter: center,
+                    radius: radius,
+                    startAngle: 90,
+                    endAngle: 90 - sweep,
+                    clockwise: true
+                )
+                progressPath.lineWidth = lineWidth
+                progressPath.lineCapStyle = .round
+                NSColor.black.setStroke()
+                progressPath.stroke()
+            }
+
+            let attributes: [NSAttributedString.Key: Any] = [
+                .font: font,
+                .foregroundColor: NSColor.black,
+            ]
+            let attributed = NSAttributedString(string: label, attributes: attributes)
+            let line = CTLineCreateWithAttributedString(attributed)
+            let glyphBounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+            if let ctx = NSGraphicsContext.current?.cgContext {
+                ctx.textMatrix = .identity
+                ctx.textPosition = CGPoint(
+                    x: center.x - glyphBounds.midX,
+                    y: center.y - glyphBounds.midY
+                )
+                CTLineDraw(line, ctx)
+            }
+            return true
+        }
+        image.isTemplate = true
+        return image
+    }
+
+    private func ringFont(for label: String) -> NSFont {
+        if label.count == 3 {
+            let base = NSFont.systemFont(ofSize: 7.2, weight: .bold)
+            let desc = base.fontDescriptor.addingAttributes([
+                .traits: [
+                    NSFontDescriptor.TraitKey.weight: NSFont.Weight.bold,
+                    NSFontDescriptor.TraitKey.width: NSFont.Width.condensed,
+                ]
+            ])
+            return NSFont(descriptor: desc, size: 7.2) ?? base
+        }
+        return NSFont.monospacedDigitSystemFont(
+            ofSize: label.count == 1 ? 9.5 : 8.5,
+            weight: .bold
+        )
     }
 }

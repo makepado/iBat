@@ -35,48 +35,58 @@ struct ChargeControlSection: View {
         )
     }
 
+    private static let tossBlue = Color(red: 49 / 255, green: 130 / 255, blue: 246 / 255)
+    private static let limitPresets = [60, 80, 100]
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Text(L10n.defaultLimitLabel(l))
-                    .font(.subheadline.weight(.medium))
+                    .font(.system(size: 13, weight: .semibold))
                 Spacer()
-                Text(L10n.percentage(state.settings.defaultLimit, l))
-                    .font(.subheadline.weight(.semibold))
-                    .monospacedDigit()
-            }
-
-            VStack(spacing: 4) {
-                Slider(value: sliderBinding, in: sliderBounds, step: 5)
-                    .accessibilityLabel(L10n.accessibilityLimitSlider(l))
-                    .accessibilityValue(L10n.percentage(state.settings.defaultLimit, l))
-
-                HStack {
-                    Text(L10n.percentage(Int(sliderBounds.lowerBound), l))
-                    Spacer()
-                    Text(L10n.percentage(Int(sliderBounds.upperBound), l))
+                HStack(spacing: 6) {
+                    if case .applying = state.hardware {
+                        ProgressView()
+                            .controlSize(.mini)
+                    }
+                    Text(L10n.percentage(state.settings.defaultLimit, l))
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(Self.tossBlue)
+                        .monospacedDigit()
                 }
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
             }
 
-            if let target = state.targetLimit, target != state.policy.requestedLimit {
-                Text(L10n.snappedNotice(requested: state.policy.requestedLimit, applied: target, l))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                ForEach(Self.limitPresets, id: \.self) { preset in
+                    let isSelected = state.settings.defaultLimit == preset
+                    Button {
+                        let snapped = state.capabilities.nearestSupportedLimit(to: preset) ?? preset
+                        viewModel.setDefaultLimit(snapped)
+                    } label: {
+                        Text(L10n.percentage(preset, l))
+                            .font(.system(size: 12, weight: .semibold))
+                            .monospacedDigit()
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 7)
+                            .background(
+                                isSelected ? Self.tossBlue.opacity(0.14) : Color.primary.opacity(0.05),
+                                in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            )
+                            .foregroundStyle(isSelected ? Self.tossBlue : .secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
 
-            Divider()
+            Slider(value: sliderBinding, in: sliderBounds, step: 5)
+                .tint(Self.tossBlue)
+                .accessibilityLabel(L10n.accessibilityLimitSlider(l))
+                .accessibilityValue(L10n.percentage(state.settings.defaultLimit, l))
 
             boostControlView
         }
-        .padding(12)
-        .background(.background.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.75)
-        )
+        .padding(16)
+        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     @ViewBuilder
@@ -86,74 +96,74 @@ struct ChargeControlSection: View {
             VStack(spacing: 8) {
                 HStack(spacing: 6) {
                     Image(systemName: "bolt.fill")
-                        .foregroundStyle(.blue)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Self.tossBlue)
                     Text(L10n.boostActiveBanner(l))
-                        .font(.caption.weight(.medium))
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Self.tossBlue)
                     Spacer()
                 }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .background(Self.tossBlue.opacity(0.10), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
                 Button(role: .cancel) {
                     viewModel.cancelBoost()
                 } label: {
                     Label(L10n.boostCancel(l), systemImage: "xmark.circle")
+                        .font(.system(size: 12.5, weight: .semibold))
                         .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .foregroundStyle(.primary)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.regular)
+                .buttonStyle(.plain)
             }
 
         case .starting:
             VStack(spacing: 8) {
-                Button {} label: {
-                    HStack(spacing: 6) {
-                        ProgressView()
-                            .controlSize(.small)
-                        Text(L10n.boostStarting(l))
-                    }
-                    .frame(maxWidth: .infinity)
+                HStack(spacing: 6) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text(L10n.boostStarting(l))
+                        .font(.system(size: 13, weight: .semibold))
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(true)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(Self.tossBlue.opacity(0.65), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .foregroundStyle(.white)
 
                 Button(role: .cancel) {
                     viewModel.cancelBoost()
                 } label: {
                     Text(L10n.boostCancel(l))
+                        .font(.system(size: 12, weight: .semibold))
                         .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .foregroundStyle(.primary)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .buttonStyle(.plain)
             }
 
         case .inactive:
-            VStack(alignment: .leading, spacing: 6) {
-                Button {
-                    viewModel.startBoost()
-                } label: {
-                    Label(L10n.boostStart(l), systemImage: "bolt.fill")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .disabled(!viewModel.boostManager.canStartBoost)
-                .accessibilityHint(L10n.accessibilityBoostHint(l))
-
-                if let reason = disabledBoostReason {
-                    Text(reason)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+            let enabled = viewModel.boostManager.canStartBoost
+            Button {
+                viewModel.startBoost()
+            } label: {
+                Label(L10n.boostStart(l), systemImage: "bolt.fill")
+                    .font(.system(size: 13, weight: .semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .background(
+                        enabled ? Self.tossBlue : Color.primary.opacity(0.08),
+                        in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    )
+                    .foregroundStyle(enabled ? .white : .secondary)
             }
+            .buttonStyle(.plain)
+            .disabled(!enabled)
+            .accessibilityHint(L10n.accessibilityBoostHint(l))
         }
-    }
-
-    private var disabledBoostReason: String? {
-        guard !viewModel.boostManager.canStartBoost else { return nil }
-        if !state.capabilities.mode.canControl {
-            return L10n.boostDisabledReadOnly(l)
-        }
-        if state.battery?.isFull == true {
-            return L10n.boostDisabledFull(l)
-        }
-        return nil
     }
 }

@@ -7,14 +7,12 @@ import Observation
 import ServiceManagement
 import iBatteryCore
 
-/// Root application ViewModel coordinating UI state, services, localization,
-/// and optional clearly-badged simulation mode.
+/// Root application ViewModel coordinating UI state, services, and localization.
 @MainActor
 @Observable
 public final class AppViewModel {
     public private(set) var state: CoordinatorState
     public private(set) var helperStatus: SMAppService.Status
-    public private(set) var isSimulationMode: Bool
     public var lastActionError: String?
 
     public let localization: LocalizationManager
@@ -27,7 +25,7 @@ public final class AppViewModel {
     private let helperService: HelperInstallationService
     private let powerObserver: SystemPowerObserver
     private let notifications: NotificationManager
-    private let hardwareFactory: (_ simulation: Bool, _ isControlEnabled: @escaping () -> Bool) -> BatteryHardwareController
+    private let hardwareFactory: (_ isControlEnabled: @escaping () -> Bool) -> BatteryHardwareController
 
     private var coordinator: ChargingCoordinator
     private var activeObserverToken: NSObjectProtocol?
@@ -41,16 +39,18 @@ public final class AppViewModel {
         store: SettingsStore = SettingsStore(storage: UserDefaultsStorage()),
         clock: DateProviding = SystemClock(),
         scheduler: TimerScheduling? = nil,
-        simulationMode: Bool = false,
-        hardwareFactory: ((_ simulation: Bool, _ isControlEnabled: @escaping () -> Bool) -> BatteryHardwareController)? = nil
+        hardwareFactory: ((_ isControlEnabled: @escaping () -> Bool) -> BatteryHardwareController)? = nil
     ) {
         let resolvedScheduler = scheduler ?? WallClockTimerScheduler()
         self.store = store
         self.clock = clock
         self.scheduler = resolvedScheduler
-        self.isSimulationMode = simulationMode
 
-        let initialSettings = store.load()
+        var initialSettings = store.load()
+        if !initialSettings.hardwareControlEnabled {
+            initialSettings.hardwareControlEnabled = true
+            store.save(initialSettings)
+        }
         self.localization = LocalizationManager(language: initialSettings.language)
         self.diagnostics = DeviceDiagnostics.current()
         self.launchAtLoginService = LaunchAtLoginService()
@@ -59,21 +59,13 @@ public final class AppViewModel {
         self.notifications = NotificationManager(localization: localization)
         self.helperStatus = helperService.status
 
-        let resolvedFactory: (_ simulation: Bool, _ isControlEnabled: @escaping () -> Bool) -> BatteryHardwareController =
-            hardwareFactory ?? { simulation, isControlEnabled in
-                if simulation {
-                    return MockBatteryController(
-                        status: BatteryStatus(percentage: 60, isPluggedIn: true, isCharging: false),
-                        clock: clock
-                    )
-                }
-                return MacBatteryController(clock: clock, isControlEnabled: isControlEnabled)
+        let resolvedFactory: (_ isControlEnabled: @escaping () -> Bool) -> BatteryHardwareController =
+            hardwareFactory ?? { isControlEnabled in
+                MacBatteryController(clock: clock, isControlEnabled: isControlEnabled)
             }
         self.hardwareFactory = resolvedFactory
 
-        let hw = resolvedFactory(simulationMode) {
-            store.load().hardwareControlEnabled
-        }
+        let hw = resolvedFactory { true }
         let coord = ChargingCoordinator(hardware: hw, store: store, clock: clock, scheduler: resolvedScheduler)
         self.coordinator = coord
         self.state = coord.state
@@ -85,9 +77,7 @@ public final class AppViewModel {
     }
 
     public func start() async {
-        if !isSimulationMode,
-           diagnostics.signingTeamID != nil,
-           state.settings.hardwareControlEnabled,
+        if diagnostics.signingTeamID != nil,
            helperService.status == .notRegistered {
             try? helperService.install()
         }
@@ -144,16 +134,6 @@ public final class AppViewModel {
         }
     }
 
-    public func setHardwareControlEnabled(_ enabled: Bool) async {
-        lastActionError = nil
-        coordinator.updatePreferences { $0.hardwareControlEnabled = enabled }
-        await coordinator.refreshCapabilities()
-        if !enabled {
-            await coordinator.waitForIdle()
-        }
-        onMenuBarNeedsRefresh?()
-    }
-
     public func installHelper() async {
         lastActionError = nil
         do {
@@ -183,29 +163,6 @@ public final class AppViewModel {
 
     public func openLoginItemsSettings() {
         helperService.openLoginItemsSettings()
-    }
-
-    public func setSimulationMode(_ enabled: Bool) async {
-        guard enabled != isSimulationMode else { return }
-        lastActionError = nil
-        powerObserver.stop()
-        await coordinator.shutdown()
-
-        isSimulationMode = enabled
-        let hw = hardwareFactory(enabled) { [store] in
-            store.load().hardwareControlEnabled
-        }
-        let next = ChargingCoordinator(hardware: hw, store: store, clock: clock, scheduler: scheduler)
-        coordinator = next
-        batteryMonitor = BatteryMonitor(coordinator: next)
-        boostManager = BoostManager(coordinator: next)
-        scheduleManager = WeeklyScheduleManager(coordinator: next)
-        bindCoordinator(next)
-        state = next.state
-
-        powerObserver.start(coordinator: next)
-        await next.start()
-        onMenuBarNeedsRefresh?()
     }
 
     private func startObservingAppActivation() {

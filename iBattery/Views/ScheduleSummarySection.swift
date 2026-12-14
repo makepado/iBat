@@ -11,52 +11,58 @@ struct ScheduleSummarySection: View {
     private var l: LocalizationManager { viewModel.localization }
     private var state: CoordinatorState { viewModel.state }
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L10n.activeScheduleLabel(l))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text(activeSummaryText)
-                        .font(.subheadline.weight(.medium))
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                }
-                Spacer()
-            }
+    private static let tossBlue = Color(red: 49 / 255, green: 130 / 255, blue: 246 / 255)
 
-            HStack {
+    var body: some View {
+        Button(action: onOpenSchedules) {
+            HStack(spacing: 12) {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Self.tossBlue.opacity(0.12))
+                    .frame(width: 30, height: 30)
+                    .overlay {
+                        Image(systemName: "calendar.badge.clock")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Self.tossBlue)
+                    }
+
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L10n.nextScheduleLabel(l))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text(nextSummaryText)
-                        .font(.caption)
+                    Text(primarySummaryText)
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.primary)
                         .lineLimit(1)
                         .truncationMode(.tail)
+
+                    if state.policy.activeOccurrence != nil, state.nextOccurrence != nil {
+                        Text(nextSummaryText)
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                    }
                 }
+
                 Spacer()
-                Button(L10n.manageSchedules(l)) {
-                    onOpenSchedules()
-                }
-                .controlSize(.small)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.tertiary)
             }
+            .padding(14)
+            .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
-        .padding(12)
-        .background(.background.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.75)
-        )
+        .buttonStyle(.plain)
+        .accessibilityLabel(L10n.manageSchedules(l))
     }
 
-    private var activeSummaryText: String {
+    private var primarySummaryText: String {
         if let active = state.policy.activeOccurrence {
             return L10n.activeRuleSummary(active, l)
         }
-        return L10n.noActiveSchedule(l)
+        if let next = state.nextOccurrence {
+            return L10n.nextRuleSummary(next, l)
+        }
+        return L10n.manageSchedules(l)
     }
 
     private var nextSummaryText: String {

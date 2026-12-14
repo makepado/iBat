@@ -7,7 +7,7 @@ import iBatteryCore
 
 @MainActor
 final class AppViewModelTests: XCTestCase {
-    func testSimulationModeUsesSimulatedControllerAndRestoresOnLimitChange() async {
+    func testHardwareLimitUpdateAndBoostRestoration() async {
         let storage = InMemoryStorage()
         let clock = ManualClock(now: Date(timeIntervalSince1970: 1_700_000_000))
         let mock = MockBatteryController(
@@ -18,15 +18,13 @@ final class AppViewModelTests: XCTestCase {
             store: SettingsStore(storage: storage),
             clock: clock,
             scheduler: clock,
-            simulationMode: true,
-            hardwareFactory: { _, _ in mock }
+            hardwareFactory: { _ in mock }
         )
 
         await vm.start()
         try? await Task.sleep(for: .milliseconds(50))
 
-        XCTAssertTrue(vm.isSimulationMode)
-        XCTAssertTrue(vm.state.capabilities.isSimulated)
+        XCTAssertTrue(vm.state.settings.hardwareControlEnabled)
         XCTAssertEqual(vm.state.hardware.confirmedLimit, 80)
 
         vm.setDefaultLimit(60)

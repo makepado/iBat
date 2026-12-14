@@ -91,20 +91,6 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle(
-                    L10n.hardwareControlToggle(l),
-                    isOn: Binding(
-                        get: { viewModel.state.settings.hardwareControlEnabled },
-                        set: { newValue in
-                            Task { await viewModel.setHardwareControlEnabled(newValue) }
-                        }
-                    )
-                )
-
-                Text(L10n.hardwareControlDescription(l))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-
                 HStack {
                     Text(L10n.compatibilityHelperStatus(l))
                     Spacer()
@@ -133,22 +119,6 @@ struct SettingsView: View {
                         }
                     }
                 }
-            }
-
-            Section {
-                Toggle(
-                    L10n.simulationToggle(l),
-                    isOn: Binding(
-                        get: { viewModel.isSimulationMode },
-                        set: { newValue in
-                            Task { await viewModel.setSimulationMode(newValue) }
-                        }
-                    )
-                )
-
-                Text(L10n.simulationDescription(l))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
 
             if let error = viewModel.lastActionError {

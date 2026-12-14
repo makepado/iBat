@@ -20,57 +20,58 @@ struct PopoverView: View {
                 onOpenSettings(.schedule)
             }
         }
-        .padding(14)
-        .frame(width: 340)
+        .padding(16)
+        .frame(width: 320)
         .environment(\.locale, l.effectiveLocale)
     }
 
     private var headerView: some View {
         HStack(spacing: 8) {
-            Image(systemName: "bolt.batteryblock.fill")
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(.tint)
-
             Text(L10n.appName(l))
-                .font(.headline)
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(.primary)
 
-            if viewModel.isSimulationMode {
-                Text(L10n.simulatedBadge(l))
-                    .font(.caption2.weight(.semibold))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(Color.orange.opacity(0.18), in: Capsule())
-                    .foregroundStyle(.orange)
-            } else if !viewModel.state.capabilities.mode.canControl {
+            if !viewModel.state.capabilities.mode.canControl {
                 Text(L10n.readOnlyBadge(l))
-                    .font(.caption2.weight(.semibold))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(Color.secondary.opacity(0.15), in: Capsule())
+                    .font(.system(size: 10, weight: .semibold))
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 3)
+                    .background(Color.secondary.opacity(0.14), in: Capsule())
                     .foregroundStyle(.secondary)
             }
 
             Spacer()
 
-            Button {
-                onOpenSettings(.general)
-            } label: {
-                Image(systemName: "gearshape")
-            }
-            .buttonStyle(.borderless)
-            .help(L10n.settings(l))
-            .accessibilityLabel(L10n.accessibilitySettingsButton(l))
-            .keyboardShortcut(",", modifiers: .command)
+            HStack(spacing: 4) {
+                Button {
+                    onOpenSettings(.general)
+                } label: {
+                    Image(systemName: "gearshape.fill")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 28, height: 28)
+                        .background(Color.primary.opacity(0.05), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .help(L10n.settings(l))
+                .accessibilityLabel(L10n.accessibilitySettingsButton(l))
+                .keyboardShortcut(",", modifiers: .command)
 
-            Button {
-                onQuit()
-            } label: {
-                Image(systemName: "power")
+                Button {
+                    onQuit()
+                } label: {
+                    Image(systemName: "power")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 28, height: 28)
+                        .background(Color.primary.opacity(0.05), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .help(L10n.quit(l))
+                .accessibilityLabel(L10n.accessibilityQuitButton(l))
+                .keyboardShortcut("q", modifiers: .command)
             }
-            .buttonStyle(.borderless)
-            .help(L10n.quit(l))
-            .accessibilityLabel(L10n.accessibilityQuitButton(l))
-            .keyboardShortcut("q", modifiers: .command)
         }
+        .padding(.horizontal, 2)
     }
 }
